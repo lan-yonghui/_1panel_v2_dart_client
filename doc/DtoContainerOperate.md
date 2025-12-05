@@ -1,0 +1,39 @@
+# one_panel_v2_client.model.DtoContainerOperate
+
+## Load the model package
+```dart
+import 'package:one_panel_v2_client/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**autoRemove** | **bool** |  | [optional] 
+**cmd** | **BuiltList&lt;String&gt;** |  | [optional] 
+**cpuShares** | **int** |  | [optional] 
+**dns** | **BuiltList&lt;String&gt;** |  | [optional] 
+**domainName** | **String** |  | [optional] 
+**entrypoint** | **BuiltList&lt;String&gt;** |  | [optional] 
+**env** | **BuiltList&lt;String&gt;** |  | [optional] 
+**exposedPorts** | [**BuiltList&lt;DtoPortHelper&gt;**](DtoPortHelper.md) |  | [optional] 
+**forcePull** | **bool** |  | [optional] 
+**hostname** | **String** |  | [optional] 
+**image** | **String** |  | 
+**labels** | **BuiltList&lt;String&gt;** |  | [optional] 
+**memory** | **num** |  | [optional] 
+**xname** | **String** |  | 
+**nanoCPUs** | **num** |  | [optional] 
+**networks** | [**BuiltList&lt;DtoContainerNetwork&gt;**](DtoContainerNetwork.md) |  | [optional] 
+**openStdin** | **bool** |  | [optional] 
+**privileged** | **bool** |  | [optional] 
+**publishAllPorts** | **bool** |  | [optional] 
+**restartPolicy** | **String** |  | [optional] 
+**taskID** | **String** |  | [optional] 
+**tty** | **bool** |  | [optional] 
+**user** | **String** |  | [optional] 
+**volumes** | [**BuiltList&lt;DtoVolumeHelper&gt;**](DtoVolumeHelper.md) |  | [optional] 
+**workingDir** | **String** |  | [optional] 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
