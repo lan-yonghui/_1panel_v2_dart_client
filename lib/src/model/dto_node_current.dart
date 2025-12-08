@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -11,6 +12,7 @@ part 'dto_node_current.g.dart';
 /// DtoNodeCurrent
 ///
 /// Properties:
+/// * [cpuDetailedPercent] 
 /// * [cpuTotal] 
 /// * [cpuUsed] 
 /// * [cpuUsedPercent] 
@@ -28,6 +30,9 @@ part 'dto_node_current.g.dart';
 /// * [swapMemoryUsedPercent] 
 @BuiltValue()
 abstract class DtoNodeCurrent implements Built<DtoNodeCurrent, DtoNodeCurrentBuilder> {
+  @BuiltValueField(wireName: r'cpuDetailedPercent')
+  BuiltList<num>? get cpuDetailedPercent;
+
   @BuiltValueField(wireName: r'cpuTotal')
   int? get cpuTotal;
 
@@ -96,6 +101,13 @@ class _$DtoNodeCurrentSerializer implements PrimitiveSerializer<DtoNodeCurrent> 
     DtoNodeCurrent object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.cpuDetailedPercent != null) {
+      yield r'cpuDetailedPercent';
+      yield serializers.serialize(
+        object.cpuDetailedPercent,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
+      );
+    }
     if (object.cpuTotal != null) {
       yield r'cpuTotal';
       yield serializers.serialize(
@@ -224,6 +236,13 @@ class _$DtoNodeCurrentSerializer implements PrimitiveSerializer<DtoNodeCurrent> 
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'cpuDetailedPercent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.cpuDetailedPercent.replace(valueDes);
+          break;
         case r'cpuTotal':
           final valueDes = serializers.deserialize(
             value,

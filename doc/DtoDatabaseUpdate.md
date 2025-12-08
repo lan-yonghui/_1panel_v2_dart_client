@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **clientKey** | **String** |  | [optional] 
 **description** | **String** |  | [optional] 
 **id** | **int** |  | [optional] 
+**initialDB** | **String** |  | [optional] 
 **password** | **String** |  | [optional] 
 **port** | **int** |  | [optional] 
 **rootCert** | **String** |  | [optional] 

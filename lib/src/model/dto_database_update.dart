@@ -16,6 +16,7 @@ part 'dto_database_update.g.dart';
 /// * [clientKey] 
 /// * [description] 
 /// * [id] 
+/// * [initialDB] 
 /// * [password] 
 /// * [port] 
 /// * [rootCert] 
@@ -41,6 +42,9 @@ abstract class DtoDatabaseUpdate implements Built<DtoDatabaseUpdate, DtoDatabase
 
   @BuiltValueField(wireName: r'id')
   int? get id;
+
+  @BuiltValueField(wireName: r'initialDB')
+  String? get initialDB;
 
   @BuiltValueField(wireName: r'password')
   String? get password;
@@ -125,6 +129,13 @@ class _$DtoDatabaseUpdateSerializer implements PrimitiveSerializer<DtoDatabaseUp
       yield serializers.serialize(
         object.id,
         specifiedType: const FullType(int),
+      );
+    }
+    if (object.initialDB != null) {
+      yield r'initialDB';
+      yield serializers.serialize(
+        object.initialDB,
+        specifiedType: const FullType(String),
       );
     }
     if (object.password != null) {
@@ -241,6 +252,13 @@ class _$DtoDatabaseUpdateSerializer implements PrimitiveSerializer<DtoDatabaseUp
             specifiedType: const FullType(int),
           ) as int;
           result.id = valueDes;
+          break;
+        case r'initialDB':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.initialDB = valueDes;
           break;
         case r'password':
           final valueDes = serializers.deserialize(

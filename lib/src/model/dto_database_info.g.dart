@@ -22,6 +22,8 @@ class _$DtoDatabaseInfo extends DtoDatabaseInfo {
   @override
   final int? id;
   @override
+  final String? initialDB;
+  @override
   final String? xname;
   @override
   final String? password;
@@ -53,6 +55,7 @@ class _$DtoDatabaseInfo extends DtoDatabaseInfo {
       this.description,
       this.from,
       this.id,
+      this.initialDB,
       this.xname,
       this.password,
       this.port,
@@ -82,6 +85,7 @@ class _$DtoDatabaseInfo extends DtoDatabaseInfo {
         description == other.description &&
         from == other.from &&
         id == other.id &&
+        initialDB == other.initialDB &&
         xname == other.xname &&
         password == other.password &&
         port == other.port &&
@@ -104,6 +108,7 @@ class _$DtoDatabaseInfo extends DtoDatabaseInfo {
     _$hash = $jc(_$hash, description.hashCode);
     _$hash = $jc(_$hash, from.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, initialDB.hashCode);
     _$hash = $jc(_$hash, xname.hashCode);
     _$hash = $jc(_$hash, password.hashCode);
     _$hash = $jc(_$hash, port.hashCode);
@@ -128,6 +133,7 @@ class _$DtoDatabaseInfo extends DtoDatabaseInfo {
           ..add('description', description)
           ..add('from', from)
           ..add('id', id)
+          ..add('initialDB', initialDB)
           ..add('xname', xname)
           ..add('password', password)
           ..add('port', port)
@@ -173,6 +179,10 @@ class DtoDatabaseInfoBuilder
   int? _id;
   int? get id => _$this._id;
   set id(int? id) => _$this._id = id;
+
+  String? _initialDB;
+  String? get initialDB => _$this._initialDB;
+  set initialDB(String? initialDB) => _$this._initialDB = initialDB;
 
   String? _xname;
   String? get xname => _$this._xname;
@@ -228,6 +238,7 @@ class DtoDatabaseInfoBuilder
       _description = $v.description;
       _from = $v.from;
       _id = $v.id;
+      _initialDB = $v.initialDB;
       _xname = $v.xname;
       _password = $v.password;
       _port = $v.port;
@@ -266,6 +277,7 @@ class DtoDatabaseInfoBuilder
           description: description,
           from: from,
           id: id,
+          initialDB: initialDB,
           xname: xname,
           password: password,
           port: port,

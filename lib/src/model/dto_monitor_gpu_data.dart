@@ -3,9 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:one_panel_v2_client/src/model/dto_gpu_memory_usage_helper.dart';
+import 'package:one_panel_v2_client/src/model/dto_gpu_process.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:one_panel_v2_client/src/model/dto_gpu_power_usage_helper.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -15,9 +14,14 @@ part 'dto_monitor_gpu_data.g.dart';
 ///
 /// Properties:
 /// * [date] 
+/// * [gpuProcesses] 
 /// * [gpuValue] 
-/// * [memoryValue] 
-/// * [powerValue] 
+/// * [memoryPercent] 
+/// * [memoryTotal] 
+/// * [memoryUsed] 
+/// * [powerPercent] 
+/// * [powerTotal] 
+/// * [powerUsed] 
 /// * [speedValue] 
 /// * [temperatureValue] 
 @BuiltValue()
@@ -25,14 +29,29 @@ abstract class DtoMonitorGPUData implements Built<DtoMonitorGPUData, DtoMonitorG
   @BuiltValueField(wireName: r'date')
   BuiltList<String>? get date;
 
+  @BuiltValueField(wireName: r'gpuProcesses')
+  BuiltList<BuiltList<DtoGPUProcess>>? get gpuProcesses;
+
   @BuiltValueField(wireName: r'gpuValue')
   BuiltList<num>? get gpuValue;
 
-  @BuiltValueField(wireName: r'memoryValue')
-  BuiltList<DtoGPUMemoryUsageHelper>? get memoryValue;
+  @BuiltValueField(wireName: r'memoryPercent')
+  BuiltList<num>? get memoryPercent;
 
-  @BuiltValueField(wireName: r'powerValue')
-  BuiltList<DtoGPUPowerUsageHelper>? get powerValue;
+  @BuiltValueField(wireName: r'memoryTotal')
+  BuiltList<num>? get memoryTotal;
+
+  @BuiltValueField(wireName: r'memoryUsed')
+  BuiltList<num>? get memoryUsed;
+
+  @BuiltValueField(wireName: r'powerPercent')
+  BuiltList<num>? get powerPercent;
+
+  @BuiltValueField(wireName: r'powerTotal')
+  BuiltList<num>? get powerTotal;
+
+  @BuiltValueField(wireName: r'powerUsed')
+  BuiltList<num>? get powerUsed;
 
   @BuiltValueField(wireName: r'speedValue')
   BuiltList<int>? get speedValue;
@@ -70,6 +89,13 @@ class _$DtoMonitorGPUDataSerializer implements PrimitiveSerializer<DtoMonitorGPU
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
+    if (object.gpuProcesses != null) {
+      yield r'gpuProcesses';
+      yield serializers.serialize(
+        object.gpuProcesses,
+        specifiedType: const FullType(BuiltList, [FullType(BuiltList, [FullType(DtoGPUProcess)])]),
+      );
+    }
     if (object.gpuValue != null) {
       yield r'gpuValue';
       yield serializers.serialize(
@@ -77,18 +103,46 @@ class _$DtoMonitorGPUDataSerializer implements PrimitiveSerializer<DtoMonitorGPU
         specifiedType: const FullType(BuiltList, [FullType(num)]),
       );
     }
-    if (object.memoryValue != null) {
-      yield r'memoryValue';
+    if (object.memoryPercent != null) {
+      yield r'memoryPercent';
       yield serializers.serialize(
-        object.memoryValue,
-        specifiedType: const FullType(BuiltList, [FullType(DtoGPUMemoryUsageHelper)]),
+        object.memoryPercent,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
       );
     }
-    if (object.powerValue != null) {
-      yield r'powerValue';
+    if (object.memoryTotal != null) {
+      yield r'memoryTotal';
       yield serializers.serialize(
-        object.powerValue,
-        specifiedType: const FullType(BuiltList, [FullType(DtoGPUPowerUsageHelper)]),
+        object.memoryTotal,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
+      );
+    }
+    if (object.memoryUsed != null) {
+      yield r'memoryUsed';
+      yield serializers.serialize(
+        object.memoryUsed,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
+      );
+    }
+    if (object.powerPercent != null) {
+      yield r'powerPercent';
+      yield serializers.serialize(
+        object.powerPercent,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
+      );
+    }
+    if (object.powerTotal != null) {
+      yield r'powerTotal';
+      yield serializers.serialize(
+        object.powerTotal,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
+      );
+    }
+    if (object.powerUsed != null) {
+      yield r'powerUsed';
+      yield serializers.serialize(
+        object.powerUsed,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
       );
     }
     if (object.speedValue != null) {
@@ -135,6 +189,13 @@ class _$DtoMonitorGPUDataSerializer implements PrimitiveSerializer<DtoMonitorGPU
           ) as BuiltList<String>;
           result.date.replace(valueDes);
           break;
+        case r'gpuProcesses':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(BuiltList, [FullType(DtoGPUProcess)])]),
+          ) as BuiltList<BuiltList<DtoGPUProcess>>;
+          result.gpuProcesses.replace(valueDes);
+          break;
         case r'gpuValue':
           final valueDes = serializers.deserialize(
             value,
@@ -142,19 +203,47 @@ class _$DtoMonitorGPUDataSerializer implements PrimitiveSerializer<DtoMonitorGPU
           ) as BuiltList<num>;
           result.gpuValue.replace(valueDes);
           break;
-        case r'memoryValue':
+        case r'memoryPercent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(DtoGPUMemoryUsageHelper)]),
-          ) as BuiltList<DtoGPUMemoryUsageHelper>;
-          result.memoryValue.replace(valueDes);
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.memoryPercent.replace(valueDes);
           break;
-        case r'powerValue':
+        case r'memoryTotal':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(DtoGPUPowerUsageHelper)]),
-          ) as BuiltList<DtoGPUPowerUsageHelper>;
-          result.powerValue.replace(valueDes);
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.memoryTotal.replace(valueDes);
+          break;
+        case r'memoryUsed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.memoryUsed.replace(valueDes);
+          break;
+        case r'powerPercent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.powerPercent.replace(valueDes);
+          break;
+        case r'powerTotal':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.powerTotal.replace(valueDes);
+          break;
+        case r'powerUsed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.powerUsed.replace(valueDes);
           break;
         case r'speedValue':
           final valueDes = serializers.deserialize(

@@ -8,6 +8,7 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
+import 'dart:typed_data';
 import 'package:built_collection/built_collection.dart';
 import 'package:one_panel_v2_client/src/api_util.dart';
 import 'package:one_panel_v2_client/src/model/dto_app_install_info.dart';
@@ -285,9 +286,9 @@ class AppApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Returns a [Future] containing a [Response] with a [Uint8List] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<String>> appsIconAppIdGet({ 
+  Future<Response<Uint8List>> appsIconAppIdGet({ 
     required int appId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -299,6 +300,7 @@ class AppApi {
     final _path = r'/apps/icon/:appId'.replaceAll('{' r'appId' '}', encodeQueryParameter(_serializers, appId, const FullType(int)).toString());
     final _options = Options(
       method: r'GET',
+      responseType: ResponseType.bytes,
       headers: <String, dynamic>{
         ...?headers,
       },
@@ -317,11 +319,11 @@ class AppApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    String? _responseData;
+    Uint8List? _responseData;
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : rawResponse as String;
+      _responseData = rawResponse == null ? null : rawResponse as Uint8List;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -333,7 +335,7 @@ class AppApi {
       );
     }
 
-    return Response<String>(
+    return Response<Uint8List>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

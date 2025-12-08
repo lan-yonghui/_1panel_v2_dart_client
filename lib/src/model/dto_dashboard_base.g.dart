@@ -14,6 +14,8 @@ class _$DtoDashboardBase extends DtoDashboardBase {
   @override
   final int? cpuLogicalCores;
   @override
+  final num? cpuMhz;
+  @override
   final String? cpuModelName;
   @override
   final int? cronjobNumber;
@@ -38,6 +40,8 @@ class _$DtoDashboardBase extends DtoDashboardBase {
   @override
   final String? platformVersion;
   @override
+  final String? prettyDistro;
+  @override
   final BuiltList<DtoQuickJump>? quickJump;
   @override
   final String? systemProxy;
@@ -54,6 +58,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
       {this.appInstalledNumber,
       this.cpuCores,
       this.cpuLogicalCores,
+      this.cpuMhz,
       this.cpuModelName,
       this.cronjobNumber,
       this.currentInfo,
@@ -66,6 +71,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
       this.platform,
       this.platformFamily,
       this.platformVersion,
+      this.prettyDistro,
       this.quickJump,
       this.systemProxy,
       this.virtualizationSystem,
@@ -86,6 +92,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
         appInstalledNumber == other.appInstalledNumber &&
         cpuCores == other.cpuCores &&
         cpuLogicalCores == other.cpuLogicalCores &&
+        cpuMhz == other.cpuMhz &&
         cpuModelName == other.cpuModelName &&
         cronjobNumber == other.cronjobNumber &&
         currentInfo == other.currentInfo &&
@@ -98,6 +105,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
         platform == other.platform &&
         platformFamily == other.platformFamily &&
         platformVersion == other.platformVersion &&
+        prettyDistro == other.prettyDistro &&
         quickJump == other.quickJump &&
         systemProxy == other.systemProxy &&
         virtualizationSystem == other.virtualizationSystem &&
@@ -110,6 +118,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
     _$hash = $jc(_$hash, appInstalledNumber.hashCode);
     _$hash = $jc(_$hash, cpuCores.hashCode);
     _$hash = $jc(_$hash, cpuLogicalCores.hashCode);
+    _$hash = $jc(_$hash, cpuMhz.hashCode);
     _$hash = $jc(_$hash, cpuModelName.hashCode);
     _$hash = $jc(_$hash, cronjobNumber.hashCode);
     _$hash = $jc(_$hash, currentInfo.hashCode);
@@ -122,6 +131,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
     _$hash = $jc(_$hash, platform.hashCode);
     _$hash = $jc(_$hash, platformFamily.hashCode);
     _$hash = $jc(_$hash, platformVersion.hashCode);
+    _$hash = $jc(_$hash, prettyDistro.hashCode);
     _$hash = $jc(_$hash, quickJump.hashCode);
     _$hash = $jc(_$hash, systemProxy.hashCode);
     _$hash = $jc(_$hash, virtualizationSystem.hashCode);
@@ -136,6 +146,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
           ..add('appInstalledNumber', appInstalledNumber)
           ..add('cpuCores', cpuCores)
           ..add('cpuLogicalCores', cpuLogicalCores)
+          ..add('cpuMhz', cpuMhz)
           ..add('cpuModelName', cpuModelName)
           ..add('cronjobNumber', cronjobNumber)
           ..add('currentInfo', currentInfo)
@@ -148,6 +159,7 @@ class _$DtoDashboardBase extends DtoDashboardBase {
           ..add('platform', platform)
           ..add('platformFamily', platformFamily)
           ..add('platformVersion', platformVersion)
+          ..add('prettyDistro', prettyDistro)
           ..add('quickJump', quickJump)
           ..add('systemProxy', systemProxy)
           ..add('virtualizationSystem', virtualizationSystem)
@@ -173,6 +185,10 @@ class DtoDashboardBaseBuilder
   int? get cpuLogicalCores => _$this._cpuLogicalCores;
   set cpuLogicalCores(int? cpuLogicalCores) =>
       _$this._cpuLogicalCores = cpuLogicalCores;
+
+  num? _cpuMhz;
+  num? get cpuMhz => _$this._cpuMhz;
+  set cpuMhz(num? cpuMhz) => _$this._cpuMhz = cpuMhz;
 
   String? _cpuModelName;
   String? get cpuModelName => _$this._cpuModelName;
@@ -229,6 +245,10 @@ class DtoDashboardBaseBuilder
   set platformVersion(String? platformVersion) =>
       _$this._platformVersion = platformVersion;
 
+  String? _prettyDistro;
+  String? get prettyDistro => _$this._prettyDistro;
+  set prettyDistro(String? prettyDistro) => _$this._prettyDistro = prettyDistro;
+
   ListBuilder<DtoQuickJump>? _quickJump;
   ListBuilder<DtoQuickJump> get quickJump =>
       _$this._quickJump ??= ListBuilder<DtoQuickJump>();
@@ -259,6 +279,7 @@ class DtoDashboardBaseBuilder
       _appInstalledNumber = $v.appInstalledNumber;
       _cpuCores = $v.cpuCores;
       _cpuLogicalCores = $v.cpuLogicalCores;
+      _cpuMhz = $v.cpuMhz;
       _cpuModelName = $v.cpuModelName;
       _cronjobNumber = $v.cronjobNumber;
       _currentInfo = $v.currentInfo?.toBuilder();
@@ -271,6 +292,7 @@ class DtoDashboardBaseBuilder
       _platform = $v.platform;
       _platformFamily = $v.platformFamily;
       _platformVersion = $v.platformVersion;
+      _prettyDistro = $v.prettyDistro;
       _quickJump = $v.quickJump?.toBuilder();
       _systemProxy = $v.systemProxy;
       _virtualizationSystem = $v.virtualizationSystem;
@@ -301,6 +323,7 @@ class DtoDashboardBaseBuilder
             appInstalledNumber: appInstalledNumber,
             cpuCores: cpuCores,
             cpuLogicalCores: cpuLogicalCores,
+            cpuMhz: cpuMhz,
             cpuModelName: cpuModelName,
             cronjobNumber: cronjobNumber,
             currentInfo: _currentInfo?.build(),
@@ -313,6 +336,7 @@ class DtoDashboardBaseBuilder
             platform: platform,
             platformFamily: platformFamily,
             platformVersion: platformVersion,
+            prettyDistro: prettyDistro,
             quickJump: _quickJump?.build(),
             systemProxy: systemProxy,
             virtualizationSystem: virtualizationSystem,

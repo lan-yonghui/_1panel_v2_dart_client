@@ -131,8 +131,6 @@ doc/DtoFtpCreate.md
 doc/DtoFtpLogSearch.md
 doc/DtoFtpUpdate.md
 doc/DtoGPUInfo.md
-doc/DtoGPUMemoryUsageHelper.md
-doc/DtoGPUPowerUsageHelper.md
 doc/DtoGPUProcess.md
 doc/DtoGroupCreate.md
 doc/DtoGroupSearch.md
@@ -691,8 +689,6 @@ lib/src/model/dto_ftp_create.dart
 lib/src/model/dto_ftp_log_search.dart
 lib/src/model/dto_ftp_update.dart
 lib/src/model/dto_gpu_info.dart
-lib/src/model/dto_gpu_memory_usage_helper.dart
-lib/src/model/dto_gpu_power_usage_helper.dart
 lib/src/model/dto_gpu_process.dart
 lib/src/model/dto_group_create.dart
 lib/src/model/dto_group_search.dart

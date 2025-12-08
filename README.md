@@ -715,8 +715,6 @@ Class | Method | HTTP request | Description
  - [DtoFtpLogSearch](doc/DtoFtpLogSearch.md)
  - [DtoFtpUpdate](doc/DtoFtpUpdate.md)
  - [DtoGPUInfo](doc/DtoGPUInfo.md)
- - [DtoGPUMemoryUsageHelper](doc/DtoGPUMemoryUsageHelper.md)
- - [DtoGPUPowerUsageHelper](doc/DtoGPUPowerUsageHelper.md)
  - [DtoGPUProcess](doc/DtoGPUProcess.md)
  - [DtoGroupCreate](doc/DtoGroupCreate.md)
  - [DtoGroupSearch](doc/DtoGroupSearch.md)

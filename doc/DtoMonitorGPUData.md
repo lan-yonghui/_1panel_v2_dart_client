@@ -9,9 +9,14 @@ import 'package:one_panel_v2_client/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **date** | **BuiltList&lt;String&gt;** |  | [optional] 
+**gpuProcesses** | [**BuiltList&lt;BuiltList&lt;DtoGPUProcess&gt;&gt;**](BuiltList.md) |  | [optional] 
 **gpuValue** | **BuiltList&lt;num&gt;** |  | [optional] 
-**memoryValue** | [**BuiltList&lt;DtoGPUMemoryUsageHelper&gt;**](DtoGPUMemoryUsageHelper.md) |  | [optional] 
-**powerValue** | [**BuiltList&lt;DtoGPUPowerUsageHelper&gt;**](DtoGPUPowerUsageHelper.md) |  | [optional] 
+**memoryPercent** | **BuiltList&lt;num&gt;** |  | [optional] 
+**memoryTotal** | **BuiltList&lt;num&gt;** |  | [optional] 
+**memoryUsed** | **BuiltList&lt;num&gt;** |  | [optional] 
+**powerPercent** | **BuiltList&lt;num&gt;** |  | [optional] 
+**powerTotal** | **BuiltList&lt;num&gt;** |  | [optional] 
+**powerUsed** | **BuiltList&lt;num&gt;** |  | [optional] 
 **speedValue** | **BuiltList&lt;int&gt;** |  | [optional] 
 **temperatureValue** | **BuiltList&lt;num&gt;** |  | [optional] 
 

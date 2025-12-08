@@ -8,6 +8,8 @@ part of 'dto_node_current.dart';
 
 class _$DtoNodeCurrent extends DtoNodeCurrent {
   @override
+  final BuiltList<num>? cpuDetailedPercent;
+  @override
   final int? cpuTotal;
   @override
   final num? cpuUsed;
@@ -42,7 +44,8 @@ class _$DtoNodeCurrent extends DtoNodeCurrent {
       (DtoNodeCurrentBuilder()..update(updates))._build();
 
   _$DtoNodeCurrent._(
-      {this.cpuTotal,
+      {this.cpuDetailedPercent,
+      this.cpuTotal,
       this.cpuUsed,
       this.cpuUsedPercent,
       this.load1,
@@ -69,6 +72,7 @@ class _$DtoNodeCurrent extends DtoNodeCurrent {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is DtoNodeCurrent &&
+        cpuDetailedPercent == other.cpuDetailedPercent &&
         cpuTotal == other.cpuTotal &&
         cpuUsed == other.cpuUsed &&
         cpuUsedPercent == other.cpuUsedPercent &&
@@ -89,6 +93,7 @@ class _$DtoNodeCurrent extends DtoNodeCurrent {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, cpuDetailedPercent.hashCode);
     _$hash = $jc(_$hash, cpuTotal.hashCode);
     _$hash = $jc(_$hash, cpuUsed.hashCode);
     _$hash = $jc(_$hash, cpuUsedPercent.hashCode);
@@ -111,6 +116,7 @@ class _$DtoNodeCurrent extends DtoNodeCurrent {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'DtoNodeCurrent')
+          ..add('cpuDetailedPercent', cpuDetailedPercent)
           ..add('cpuTotal', cpuTotal)
           ..add('cpuUsed', cpuUsed)
           ..add('cpuUsedPercent', cpuUsedPercent)
@@ -133,6 +139,12 @@ class _$DtoNodeCurrent extends DtoNodeCurrent {
 class DtoNodeCurrentBuilder
     implements Builder<DtoNodeCurrent, DtoNodeCurrentBuilder> {
   _$DtoNodeCurrent? _$v;
+
+  ListBuilder<num>? _cpuDetailedPercent;
+  ListBuilder<num> get cpuDetailedPercent =>
+      _$this._cpuDetailedPercent ??= ListBuilder<num>();
+  set cpuDetailedPercent(ListBuilder<num>? cpuDetailedPercent) =>
+      _$this._cpuDetailedPercent = cpuDetailedPercent;
 
   int? _cpuTotal;
   int? get cpuTotal => _$this._cpuTotal;
@@ -209,6 +221,7 @@ class DtoNodeCurrentBuilder
   DtoNodeCurrentBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _cpuDetailedPercent = $v.cpuDetailedPercent?.toBuilder();
       _cpuTotal = $v.cpuTotal;
       _cpuUsed = $v.cpuUsed;
       _cpuUsedPercent = $v.cpuUsedPercent;
@@ -243,24 +256,38 @@ class DtoNodeCurrentBuilder
   DtoNodeCurrent build() => _build();
 
   _$DtoNodeCurrent _build() {
-    final _$result = _$v ??
-        _$DtoNodeCurrent._(
-          cpuTotal: cpuTotal,
-          cpuUsed: cpuUsed,
-          cpuUsedPercent: cpuUsedPercent,
-          load1: load1,
-          load15: load15,
-          load5: load5,
-          loadUsagePercent: loadUsagePercent,
-          memoryAvailable: memoryAvailable,
-          memoryTotal: memoryTotal,
-          memoryUsed: memoryUsed,
-          memoryUsedPercent: memoryUsedPercent,
-          swapMemoryAvailable: swapMemoryAvailable,
-          swapMemoryTotal: swapMemoryTotal,
-          swapMemoryUsed: swapMemoryUsed,
-          swapMemoryUsedPercent: swapMemoryUsedPercent,
-        );
+    _$DtoNodeCurrent _$result;
+    try {
+      _$result = _$v ??
+          _$DtoNodeCurrent._(
+            cpuDetailedPercent: _cpuDetailedPercent?.build(),
+            cpuTotal: cpuTotal,
+            cpuUsed: cpuUsed,
+            cpuUsedPercent: cpuUsedPercent,
+            load1: load1,
+            load15: load15,
+            load5: load5,
+            loadUsagePercent: loadUsagePercent,
+            memoryAvailable: memoryAvailable,
+            memoryTotal: memoryTotal,
+            memoryUsed: memoryUsed,
+            memoryUsedPercent: memoryUsedPercent,
+            swapMemoryAvailable: swapMemoryAvailable,
+            swapMemoryTotal: swapMemoryTotal,
+            swapMemoryUsed: swapMemoryUsed,
+            swapMemoryUsedPercent: swapMemoryUsedPercent,
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'cpuDetailedPercent';
+        _cpuDetailedPercent?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'DtoNodeCurrent', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

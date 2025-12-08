@@ -138,8 +138,6 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(DtoFtpLogSearch.serializer)
       ..add(DtoFtpUpdate.serializer)
       ..add(DtoGPUInfo.serializer)
-      ..add(DtoGPUMemoryUsageHelper.serializer)
-      ..add(DtoGPUPowerUsageHelper.serializer)
       ..add(DtoGPUProcess.serializer)
       ..add(DtoGroupCreate.serializer)
       ..add(DtoGroupSearch.serializer)
@@ -652,9 +650,6 @@ Serializers _$serializers = (Serializers().toBuilder()
               const [const FullType(DtoForwardRuleOperateRulesInner)]),
           () => ListBuilder<DtoForwardRuleOperateRulesInner>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(DtoGPUProcess)]),
-          () => ListBuilder<DtoGPUProcess>())
-      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(DtoInstallDetail)]),
           () => ListBuilder<DtoInstallDetail>())
       ..addBuilderFactory(
@@ -978,6 +973,41 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltList, const [const FullType(DtoGPUProcess)])
+          ]),
+          () => ListBuilder<BuiltList<DtoGPUProcess>>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => ListBuilder<int>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(DtoHostHelper)]),
           () => ListBuilder<DtoHostHelper>())
       ..addBuilderFactory(
@@ -1076,26 +1106,6 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(num)]),
-          () => ListBuilder<num>())
-      ..addBuilderFactory(
-          const FullType(
-              BuiltList, const [const FullType(DtoGPUMemoryUsageHelper)]),
-          () => ListBuilder<DtoGPUMemoryUsageHelper>())
-      ..addBuilderFactory(
-          const FullType(
-              BuiltList, const [const FullType(DtoGPUPowerUsageHelper)]),
-          () => ListBuilder<DtoGPUPowerUsageHelper>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(int)]),
-          () => ListBuilder<int>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(num)]),
-          () => ListBuilder<num>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
@@ -1145,6 +1155,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(int)]),
           () => ListBuilder<int>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(num)]),
+          () => ListBuilder<num>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(num)]),
           () => ListBuilder<num>())

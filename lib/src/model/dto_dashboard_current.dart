@@ -16,6 +16,7 @@ part 'dto_dashboard_current.g.dart';
 /// DtoDashboardCurrent
 ///
 /// Properties:
+/// * [cpuDetailedPercent] 
 /// * [cpuPercent] 
 /// * [cpuTotal] 
 /// * [cpuUsed] 
@@ -53,6 +54,9 @@ part 'dto_dashboard_current.g.dart';
 /// * [xpuData] 
 @BuiltValue()
 abstract class DtoDashboardCurrent implements Built<DtoDashboardCurrent, DtoDashboardCurrentBuilder> {
+  @BuiltValueField(wireName: r'cpuDetailedPercent')
+  BuiltList<num>? get cpuDetailedPercent;
+
   @BuiltValueField(wireName: r'cpuPercent')
   BuiltList<num>? get cpuPercent;
 
@@ -181,6 +185,13 @@ class _$DtoDashboardCurrentSerializer implements PrimitiveSerializer<DtoDashboar
     DtoDashboardCurrent object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.cpuDetailedPercent != null) {
+      yield r'cpuDetailedPercent';
+      yield serializers.serialize(
+        object.cpuDetailedPercent,
+        specifiedType: const FullType(BuiltList, [FullType(num)]),
+      );
+    }
     if (object.cpuPercent != null) {
       yield r'cpuPercent';
       yield serializers.serialize(
@@ -449,6 +460,13 @@ class _$DtoDashboardCurrentSerializer implements PrimitiveSerializer<DtoDashboar
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'cpuDetailedPercent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(num)]),
+          ) as BuiltList<num>;
+          result.cpuDetailedPercent.replace(valueDes);
+          break;
         case r'cpuPercent':
           final valueDes = serializers.deserialize(
             value,

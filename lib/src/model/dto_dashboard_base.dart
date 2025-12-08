@@ -17,6 +17,7 @@ part 'dto_dashboard_base.g.dart';
 /// * [appInstalledNumber] 
 /// * [cpuCores] 
 /// * [cpuLogicalCores] 
+/// * [cpuMhz] 
 /// * [cpuModelName] 
 /// * [cronjobNumber] 
 /// * [currentInfo] 
@@ -29,6 +30,7 @@ part 'dto_dashboard_base.g.dart';
 /// * [platform] 
 /// * [platformFamily] 
 /// * [platformVersion] 
+/// * [prettyDistro] 
 /// * [quickJump] 
 /// * [systemProxy] 
 /// * [virtualizationSystem] 
@@ -43,6 +45,9 @@ abstract class DtoDashboardBase implements Built<DtoDashboardBase, DtoDashboardB
 
   @BuiltValueField(wireName: r'cpuLogicalCores')
   int? get cpuLogicalCores;
+
+  @BuiltValueField(wireName: r'cpuMhz')
+  num? get cpuMhz;
 
   @BuiltValueField(wireName: r'cpuModelName')
   String? get cpuModelName;
@@ -79,6 +84,9 @@ abstract class DtoDashboardBase implements Built<DtoDashboardBase, DtoDashboardB
 
   @BuiltValueField(wireName: r'platformVersion')
   String? get platformVersion;
+
+  @BuiltValueField(wireName: r'prettyDistro')
+  String? get prettyDistro;
 
   @BuiltValueField(wireName: r'quickJump')
   BuiltList<DtoQuickJump>? get quickJump;
@@ -134,6 +142,13 @@ class _$DtoDashboardBaseSerializer implements PrimitiveSerializer<DtoDashboardBa
       yield serializers.serialize(
         object.cpuLogicalCores,
         specifiedType: const FullType(int),
+      );
+    }
+    if (object.cpuMhz != null) {
+      yield r'cpuMhz';
+      yield serializers.serialize(
+        object.cpuMhz,
+        specifiedType: const FullType(num),
       );
     }
     if (object.cpuModelName != null) {
@@ -220,6 +235,13 @@ class _$DtoDashboardBaseSerializer implements PrimitiveSerializer<DtoDashboardBa
         specifiedType: const FullType(String),
       );
     }
+    if (object.prettyDistro != null) {
+      yield r'prettyDistro';
+      yield serializers.serialize(
+        object.prettyDistro,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.quickJump != null) {
       yield r'quickJump';
       yield serializers.serialize(
@@ -291,6 +313,13 @@ class _$DtoDashboardBaseSerializer implements PrimitiveSerializer<DtoDashboardBa
             specifiedType: const FullType(int),
           ) as int;
           result.cpuLogicalCores = valueDes;
+          break;
+        case r'cpuMhz':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(num),
+          ) as num;
+          result.cpuMhz = valueDes;
           break;
         case r'cpuModelName':
           final valueDes = serializers.deserialize(
@@ -375,6 +404,13 @@ class _$DtoDashboardBaseSerializer implements PrimitiveSerializer<DtoDashboardBa
             specifiedType: const FullType(String),
           ) as String;
           result.platformVersion = valueDes;
+          break;
+        case r'prettyDistro':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.prettyDistro = valueDes;
           break;
         case r'quickJump':
           final valueDes = serializers.deserialize(

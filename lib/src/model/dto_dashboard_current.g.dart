@@ -8,6 +8,8 @@ part of 'dto_dashboard_current.dart';
 
 class _$DtoDashboardCurrent extends DtoDashboardCurrent {
   @override
+  final BuiltList<num>? cpuDetailedPercent;
+  @override
   final BuiltList<num>? cpuPercent;
   @override
   final int? cpuTotal;
@@ -83,7 +85,8 @@ class _$DtoDashboardCurrent extends DtoDashboardCurrent {
       (DtoDashboardCurrentBuilder()..update(updates))._build();
 
   _$DtoDashboardCurrent._(
-      {this.cpuPercent,
+      {this.cpuDetailedPercent,
+      this.cpuPercent,
       this.cpuTotal,
       this.cpuUsed,
       this.cpuUsedPercent,
@@ -132,6 +135,7 @@ class _$DtoDashboardCurrent extends DtoDashboardCurrent {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is DtoDashboardCurrent &&
+        cpuDetailedPercent == other.cpuDetailedPercent &&
         cpuPercent == other.cpuPercent &&
         cpuTotal == other.cpuTotal &&
         cpuUsed == other.cpuUsed &&
@@ -172,6 +176,7 @@ class _$DtoDashboardCurrent extends DtoDashboardCurrent {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, cpuDetailedPercent.hashCode);
     _$hash = $jc(_$hash, cpuPercent.hashCode);
     _$hash = $jc(_$hash, cpuTotal.hashCode);
     _$hash = $jc(_$hash, cpuUsed.hashCode);
@@ -214,6 +219,7 @@ class _$DtoDashboardCurrent extends DtoDashboardCurrent {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'DtoDashboardCurrent')
+          ..add('cpuDetailedPercent', cpuDetailedPercent)
           ..add('cpuPercent', cpuPercent)
           ..add('cpuTotal', cpuTotal)
           ..add('cpuUsed', cpuUsed)
@@ -256,6 +262,12 @@ class _$DtoDashboardCurrent extends DtoDashboardCurrent {
 class DtoDashboardCurrentBuilder
     implements Builder<DtoDashboardCurrent, DtoDashboardCurrentBuilder> {
   _$DtoDashboardCurrent? _$v;
+
+  ListBuilder<num>? _cpuDetailedPercent;
+  ListBuilder<num> get cpuDetailedPercent =>
+      _$this._cpuDetailedPercent ??= ListBuilder<num>();
+  set cpuDetailedPercent(ListBuilder<num>? cpuDetailedPercent) =>
+      _$this._cpuDetailedPercent = cpuDetailedPercent;
 
   ListBuilder<num>? _cpuPercent;
   ListBuilder<num> get cpuPercent => _$this._cpuPercent ??= ListBuilder<num>();
@@ -422,6 +434,7 @@ class DtoDashboardCurrentBuilder
   DtoDashboardCurrentBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _cpuDetailedPercent = $v.cpuDetailedPercent?.toBuilder();
       _cpuPercent = $v.cpuPercent?.toBuilder();
       _cpuTotal = $v.cpuTotal;
       _cpuUsed = $v.cpuUsed;
@@ -480,6 +493,7 @@ class DtoDashboardCurrentBuilder
     try {
       _$result = _$v ??
           _$DtoDashboardCurrent._(
+            cpuDetailedPercent: _cpuDetailedPercent?.build(),
             cpuPercent: _cpuPercent?.build(),
             cpuTotal: cpuTotal,
             cpuUsed: cpuUsed,
@@ -519,6 +533,8 @@ class DtoDashboardCurrentBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'cpuDetailedPercent';
+        _cpuDetailedPercent?.build();
         _$failedField = 'cpuPercent';
         _cpuPercent?.build();
 

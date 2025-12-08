@@ -120,8 +120,6 @@ import 'package:one_panel_v2_client/src/model/dto_ftp_create.dart';
 import 'package:one_panel_v2_client/src/model/dto_ftp_log_search.dart';
 import 'package:one_panel_v2_client/src/model/dto_ftp_update.dart';
 import 'package:one_panel_v2_client/src/model/dto_gpu_info.dart';
-import 'package:one_panel_v2_client/src/model/dto_gpu_memory_usage_helper.dart';
-import 'package:one_panel_v2_client/src/model/dto_gpu_power_usage_helper.dart';
 import 'package:one_panel_v2_client/src/model/dto_gpu_process.dart';
 import 'package:one_panel_v2_client/src/model/dto_group_create.dart';
 import 'package:one_panel_v2_client/src/model/dto_group_search.dart';
@@ -594,8 +592,6 @@ part 'serializers.g.dart';
   DtoFtpLogSearch,
   DtoFtpUpdate,
   DtoGPUInfo,
-  DtoGPUMemoryUsageHelper,
-  DtoGPUPowerUsageHelper,
   DtoGPUProcess,
   DtoGroupCreate,
   DtoGroupSearch,

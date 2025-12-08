@@ -8,6 +8,7 @@ import 'package:one_panel_v2_client/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**cpuDetailedPercent** | **BuiltList&lt;num&gt;** |  | [optional] 
 **cpuTotal** | **int** |  | [optional] 
 **cpuUsed** | **num** |  | [optional] 
 **cpuUsedPercent** | **num** |  | [optional] 

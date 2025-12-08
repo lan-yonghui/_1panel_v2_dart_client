@@ -17,6 +17,7 @@ part 'dto_os_info.g.dart';
 /// * [os] 
 /// * [platform] 
 /// * [platformFamily] 
+/// * [prettyDistro] 
 @BuiltValue()
 abstract class DtoOsInfo implements Built<DtoOsInfo, DtoOsInfoBuilder> {
   @BuiltValueField(wireName: r'diskSize')
@@ -36,6 +37,9 @@ abstract class DtoOsInfo implements Built<DtoOsInfo, DtoOsInfoBuilder> {
 
   @BuiltValueField(wireName: r'platformFamily')
   String? get platformFamily;
+
+  @BuiltValueField(wireName: r'prettyDistro')
+  String? get prettyDistro;
 
   DtoOsInfo._();
 
@@ -99,6 +103,13 @@ class _$DtoOsInfoSerializer implements PrimitiveSerializer<DtoOsInfo> {
       yield r'platformFamily';
       yield serializers.serialize(
         object.platformFamily,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.prettyDistro != null) {
+      yield r'prettyDistro';
+      yield serializers.serialize(
+        object.prettyDistro,
         specifiedType: const FullType(String),
       );
     }
@@ -166,6 +177,13 @@ class _$DtoOsInfoSerializer implements PrimitiveSerializer<DtoOsInfo> {
             specifiedType: const FullType(String),
           ) as String;
           result.platformFamily = valueDes;
+          break;
+        case r'prettyDistro':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.prettyDistro = valueDes;
           break;
         default:
           unhandled.add(key);

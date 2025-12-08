@@ -13,8 +13,9 @@ echo "Cleaning old files..."
 rm -rf ./lib
 
 echo "Generating code from OpenAPI specification..."
+
 npx @openapitools/openapi-generator-cli generate \
-    -i https://raw.githubusercontent.com/1Panel-dev/1Panel/refs/heads/dev-v2/cmd/server/docs/swagger.json \
+    -i https://raw.githubusercontent.com/1Panel-dev/1Panel/refs/heads/dev-v2/core/cmd/server/docs/swagger.json \
     -g dart-dio \
     -o ./ \
     --reserved-words-mappings update=xupdate,replace=xreplace,rebuild=xrebuild,name=xname \

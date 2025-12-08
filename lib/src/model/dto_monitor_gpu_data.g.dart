@@ -10,11 +10,21 @@ class _$DtoMonitorGPUData extends DtoMonitorGPUData {
   @override
   final BuiltList<String>? date;
   @override
+  final BuiltList<BuiltList<DtoGPUProcess>>? gpuProcesses;
+  @override
   final BuiltList<num>? gpuValue;
   @override
-  final BuiltList<DtoGPUMemoryUsageHelper>? memoryValue;
+  final BuiltList<num>? memoryPercent;
   @override
-  final BuiltList<DtoGPUPowerUsageHelper>? powerValue;
+  final BuiltList<num>? memoryTotal;
+  @override
+  final BuiltList<num>? memoryUsed;
+  @override
+  final BuiltList<num>? powerPercent;
+  @override
+  final BuiltList<num>? powerTotal;
+  @override
+  final BuiltList<num>? powerUsed;
   @override
   final BuiltList<int>? speedValue;
   @override
@@ -26,9 +36,14 @@ class _$DtoMonitorGPUData extends DtoMonitorGPUData {
 
   _$DtoMonitorGPUData._(
       {this.date,
+      this.gpuProcesses,
       this.gpuValue,
-      this.memoryValue,
-      this.powerValue,
+      this.memoryPercent,
+      this.memoryTotal,
+      this.memoryUsed,
+      this.powerPercent,
+      this.powerTotal,
+      this.powerUsed,
       this.speedValue,
       this.temperatureValue})
       : super._();
@@ -45,9 +60,14 @@ class _$DtoMonitorGPUData extends DtoMonitorGPUData {
     if (identical(other, this)) return true;
     return other is DtoMonitorGPUData &&
         date == other.date &&
+        gpuProcesses == other.gpuProcesses &&
         gpuValue == other.gpuValue &&
-        memoryValue == other.memoryValue &&
-        powerValue == other.powerValue &&
+        memoryPercent == other.memoryPercent &&
+        memoryTotal == other.memoryTotal &&
+        memoryUsed == other.memoryUsed &&
+        powerPercent == other.powerPercent &&
+        powerTotal == other.powerTotal &&
+        powerUsed == other.powerUsed &&
         speedValue == other.speedValue &&
         temperatureValue == other.temperatureValue;
   }
@@ -56,9 +76,14 @@ class _$DtoMonitorGPUData extends DtoMonitorGPUData {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, date.hashCode);
+    _$hash = $jc(_$hash, gpuProcesses.hashCode);
     _$hash = $jc(_$hash, gpuValue.hashCode);
-    _$hash = $jc(_$hash, memoryValue.hashCode);
-    _$hash = $jc(_$hash, powerValue.hashCode);
+    _$hash = $jc(_$hash, memoryPercent.hashCode);
+    _$hash = $jc(_$hash, memoryTotal.hashCode);
+    _$hash = $jc(_$hash, memoryUsed.hashCode);
+    _$hash = $jc(_$hash, powerPercent.hashCode);
+    _$hash = $jc(_$hash, powerTotal.hashCode);
+    _$hash = $jc(_$hash, powerUsed.hashCode);
     _$hash = $jc(_$hash, speedValue.hashCode);
     _$hash = $jc(_$hash, temperatureValue.hashCode);
     _$hash = $jf(_$hash);
@@ -69,9 +94,14 @@ class _$DtoMonitorGPUData extends DtoMonitorGPUData {
   String toString() {
     return (newBuiltValueToStringHelper(r'DtoMonitorGPUData')
           ..add('date', date)
+          ..add('gpuProcesses', gpuProcesses)
           ..add('gpuValue', gpuValue)
-          ..add('memoryValue', memoryValue)
-          ..add('powerValue', powerValue)
+          ..add('memoryPercent', memoryPercent)
+          ..add('memoryTotal', memoryTotal)
+          ..add('memoryUsed', memoryUsed)
+          ..add('powerPercent', powerPercent)
+          ..add('powerTotal', powerTotal)
+          ..add('powerUsed', powerUsed)
           ..add('speedValue', speedValue)
           ..add('temperatureValue', temperatureValue))
         .toString();
@@ -86,21 +116,47 @@ class DtoMonitorGPUDataBuilder
   ListBuilder<String> get date => _$this._date ??= ListBuilder<String>();
   set date(ListBuilder<String>? date) => _$this._date = date;
 
+  ListBuilder<BuiltList<DtoGPUProcess>>? _gpuProcesses;
+  ListBuilder<BuiltList<DtoGPUProcess>> get gpuProcesses =>
+      _$this._gpuProcesses ??= ListBuilder<BuiltList<DtoGPUProcess>>();
+  set gpuProcesses(ListBuilder<BuiltList<DtoGPUProcess>>? gpuProcesses) =>
+      _$this._gpuProcesses = gpuProcesses;
+
   ListBuilder<num>? _gpuValue;
   ListBuilder<num> get gpuValue => _$this._gpuValue ??= ListBuilder<num>();
   set gpuValue(ListBuilder<num>? gpuValue) => _$this._gpuValue = gpuValue;
 
-  ListBuilder<DtoGPUMemoryUsageHelper>? _memoryValue;
-  ListBuilder<DtoGPUMemoryUsageHelper> get memoryValue =>
-      _$this._memoryValue ??= ListBuilder<DtoGPUMemoryUsageHelper>();
-  set memoryValue(ListBuilder<DtoGPUMemoryUsageHelper>? memoryValue) =>
-      _$this._memoryValue = memoryValue;
+  ListBuilder<num>? _memoryPercent;
+  ListBuilder<num> get memoryPercent =>
+      _$this._memoryPercent ??= ListBuilder<num>();
+  set memoryPercent(ListBuilder<num>? memoryPercent) =>
+      _$this._memoryPercent = memoryPercent;
 
-  ListBuilder<DtoGPUPowerUsageHelper>? _powerValue;
-  ListBuilder<DtoGPUPowerUsageHelper> get powerValue =>
-      _$this._powerValue ??= ListBuilder<DtoGPUPowerUsageHelper>();
-  set powerValue(ListBuilder<DtoGPUPowerUsageHelper>? powerValue) =>
-      _$this._powerValue = powerValue;
+  ListBuilder<num>? _memoryTotal;
+  ListBuilder<num> get memoryTotal =>
+      _$this._memoryTotal ??= ListBuilder<num>();
+  set memoryTotal(ListBuilder<num>? memoryTotal) =>
+      _$this._memoryTotal = memoryTotal;
+
+  ListBuilder<num>? _memoryUsed;
+  ListBuilder<num> get memoryUsed => _$this._memoryUsed ??= ListBuilder<num>();
+  set memoryUsed(ListBuilder<num>? memoryUsed) =>
+      _$this._memoryUsed = memoryUsed;
+
+  ListBuilder<num>? _powerPercent;
+  ListBuilder<num> get powerPercent =>
+      _$this._powerPercent ??= ListBuilder<num>();
+  set powerPercent(ListBuilder<num>? powerPercent) =>
+      _$this._powerPercent = powerPercent;
+
+  ListBuilder<num>? _powerTotal;
+  ListBuilder<num> get powerTotal => _$this._powerTotal ??= ListBuilder<num>();
+  set powerTotal(ListBuilder<num>? powerTotal) =>
+      _$this._powerTotal = powerTotal;
+
+  ListBuilder<num>? _powerUsed;
+  ListBuilder<num> get powerUsed => _$this._powerUsed ??= ListBuilder<num>();
+  set powerUsed(ListBuilder<num>? powerUsed) => _$this._powerUsed = powerUsed;
 
   ListBuilder<int>? _speedValue;
   ListBuilder<int> get speedValue => _$this._speedValue ??= ListBuilder<int>();
@@ -121,9 +177,14 @@ class DtoMonitorGPUDataBuilder
     final $v = _$v;
     if ($v != null) {
       _date = $v.date?.toBuilder();
+      _gpuProcesses = $v.gpuProcesses?.toBuilder();
       _gpuValue = $v.gpuValue?.toBuilder();
-      _memoryValue = $v.memoryValue?.toBuilder();
-      _powerValue = $v.powerValue?.toBuilder();
+      _memoryPercent = $v.memoryPercent?.toBuilder();
+      _memoryTotal = $v.memoryTotal?.toBuilder();
+      _memoryUsed = $v.memoryUsed?.toBuilder();
+      _powerPercent = $v.powerPercent?.toBuilder();
+      _powerTotal = $v.powerTotal?.toBuilder();
+      _powerUsed = $v.powerUsed?.toBuilder();
       _speedValue = $v.speedValue?.toBuilder();
       _temperatureValue = $v.temperatureValue?.toBuilder();
       _$v = null;
@@ -150,9 +211,14 @@ class DtoMonitorGPUDataBuilder
       _$result = _$v ??
           _$DtoMonitorGPUData._(
             date: _date?.build(),
+            gpuProcesses: _gpuProcesses?.build(),
             gpuValue: _gpuValue?.build(),
-            memoryValue: _memoryValue?.build(),
-            powerValue: _powerValue?.build(),
+            memoryPercent: _memoryPercent?.build(),
+            memoryTotal: _memoryTotal?.build(),
+            memoryUsed: _memoryUsed?.build(),
+            powerPercent: _powerPercent?.build(),
+            powerTotal: _powerTotal?.build(),
+            powerUsed: _powerUsed?.build(),
             speedValue: _speedValue?.build(),
             temperatureValue: _temperatureValue?.build(),
           );
@@ -161,12 +227,22 @@ class DtoMonitorGPUDataBuilder
       try {
         _$failedField = 'date';
         _date?.build();
+        _$failedField = 'gpuProcesses';
+        _gpuProcesses?.build();
         _$failedField = 'gpuValue';
         _gpuValue?.build();
-        _$failedField = 'memoryValue';
-        _memoryValue?.build();
-        _$failedField = 'powerValue';
-        _powerValue?.build();
+        _$failedField = 'memoryPercent';
+        _memoryPercent?.build();
+        _$failedField = 'memoryTotal';
+        _memoryTotal?.build();
+        _$failedField = 'memoryUsed';
+        _memoryUsed?.build();
+        _$failedField = 'powerPercent';
+        _powerPercent?.build();
+        _$failedField = 'powerTotal';
+        _powerTotal?.build();
+        _$failedField = 'powerUsed';
+        _powerUsed?.build();
         _$failedField = 'speedValue';
         _speedValue?.build();
         _$failedField = 'temperatureValue';

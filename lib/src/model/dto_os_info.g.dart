@@ -19,6 +19,8 @@ class _$DtoOsInfo extends DtoOsInfo {
   final String? platform;
   @override
   final String? platformFamily;
+  @override
+  final String? prettyDistro;
 
   factory _$DtoOsInfo([void Function(DtoOsInfoBuilder)? updates]) =>
       (DtoOsInfoBuilder()..update(updates))._build();
@@ -29,7 +31,8 @@ class _$DtoOsInfo extends DtoOsInfo {
       this.kernelVersion,
       this.os,
       this.platform,
-      this.platformFamily})
+      this.platformFamily,
+      this.prettyDistro})
       : super._();
   @override
   DtoOsInfo rebuild(void Function(DtoOsInfoBuilder) updates) =>
@@ -47,7 +50,8 @@ class _$DtoOsInfo extends DtoOsInfo {
         kernelVersion == other.kernelVersion &&
         os == other.os &&
         platform == other.platform &&
-        platformFamily == other.platformFamily;
+        platformFamily == other.platformFamily &&
+        prettyDistro == other.prettyDistro;
   }
 
   @override
@@ -59,6 +63,7 @@ class _$DtoOsInfo extends DtoOsInfo {
     _$hash = $jc(_$hash, os.hashCode);
     _$hash = $jc(_$hash, platform.hashCode);
     _$hash = $jc(_$hash, platformFamily.hashCode);
+    _$hash = $jc(_$hash, prettyDistro.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -71,7 +76,8 @@ class _$DtoOsInfo extends DtoOsInfo {
           ..add('kernelVersion', kernelVersion)
           ..add('os', os)
           ..add('platform', platform)
-          ..add('platformFamily', platformFamily))
+          ..add('platformFamily', platformFamily)
+          ..add('prettyDistro', prettyDistro))
         .toString();
   }
 }
@@ -105,6 +111,10 @@ class DtoOsInfoBuilder implements Builder<DtoOsInfo, DtoOsInfoBuilder> {
   set platformFamily(String? platformFamily) =>
       _$this._platformFamily = platformFamily;
 
+  String? _prettyDistro;
+  String? get prettyDistro => _$this._prettyDistro;
+  set prettyDistro(String? prettyDistro) => _$this._prettyDistro = prettyDistro;
+
   DtoOsInfoBuilder() {
     DtoOsInfo._defaults(this);
   }
@@ -118,6 +128,7 @@ class DtoOsInfoBuilder implements Builder<DtoOsInfo, DtoOsInfoBuilder> {
       _os = $v.os;
       _platform = $v.platform;
       _platformFamily = $v.platformFamily;
+      _prettyDistro = $v.prettyDistro;
       _$v = null;
     }
     return this;
@@ -145,6 +156,7 @@ class DtoOsInfoBuilder implements Builder<DtoOsInfo, DtoOsInfoBuilder> {
           os: os,
           platform: platform,
           platformFamily: platformFamily,
+          prettyDistro: prettyDistro,
         );
     replace(_$result);
     return _$result;

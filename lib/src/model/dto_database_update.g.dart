@@ -18,6 +18,8 @@ class _$DtoDatabaseUpdate extends DtoDatabaseUpdate {
   @override
   final int? id;
   @override
+  final String? initialDB;
+  @override
   final String? password;
   @override
   final int? port;
@@ -46,6 +48,7 @@ class _$DtoDatabaseUpdate extends DtoDatabaseUpdate {
       this.clientKey,
       this.description,
       this.id,
+      this.initialDB,
       this.password,
       this.port,
       this.rootCert,
@@ -73,6 +76,7 @@ class _$DtoDatabaseUpdate extends DtoDatabaseUpdate {
         clientKey == other.clientKey &&
         description == other.description &&
         id == other.id &&
+        initialDB == other.initialDB &&
         password == other.password &&
         port == other.port &&
         rootCert == other.rootCert &&
@@ -92,6 +96,7 @@ class _$DtoDatabaseUpdate extends DtoDatabaseUpdate {
     _$hash = $jc(_$hash, clientKey.hashCode);
     _$hash = $jc(_$hash, description.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, initialDB.hashCode);
     _$hash = $jc(_$hash, password.hashCode);
     _$hash = $jc(_$hash, port.hashCode);
     _$hash = $jc(_$hash, rootCert.hashCode);
@@ -113,6 +118,7 @@ class _$DtoDatabaseUpdate extends DtoDatabaseUpdate {
           ..add('clientKey', clientKey)
           ..add('description', description)
           ..add('id', id)
+          ..add('initialDB', initialDB)
           ..add('password', password)
           ..add('port', port)
           ..add('rootCert', rootCert)
@@ -149,6 +155,10 @@ class DtoDatabaseUpdateBuilder
   int? _id;
   int? get id => _$this._id;
   set id(int? id) => _$this._id = id;
+
+  String? _initialDB;
+  String? get initialDB => _$this._initialDB;
+  set initialDB(String? initialDB) => _$this._initialDB = initialDB;
 
   String? _password;
   String? get password => _$this._password;
@@ -198,6 +208,7 @@ class DtoDatabaseUpdateBuilder
       _clientKey = $v.clientKey;
       _description = $v.description;
       _id = $v.id;
+      _initialDB = $v.initialDB;
       _password = $v.password;
       _port = $v.port;
       _rootCert = $v.rootCert;
@@ -233,6 +244,7 @@ class DtoDatabaseUpdateBuilder
           clientKey: clientKey,
           description: description,
           id: id,
+          initialDB: initialDB,
           password: password,
           port: port,
           rootCert: rootCert,

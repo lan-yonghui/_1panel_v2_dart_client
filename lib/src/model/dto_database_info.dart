@@ -18,6 +18,7 @@ part 'dto_database_info.g.dart';
 /// * [description] 
 /// * [from] 
 /// * [id] 
+/// * [initialDB] 
 /// * [xname] 
 /// * [password] 
 /// * [port] 
@@ -50,6 +51,9 @@ abstract class DtoDatabaseInfo implements Built<DtoDatabaseInfo, DtoDatabaseInfo
 
   @BuiltValueField(wireName: r'id')
   int? get id;
+
+  @BuiltValueField(wireName: r'initialDB')
+  String? get initialDB;
 
   @BuiltValueField(wireName: r'name')
   String? get xname;
@@ -151,6 +155,13 @@ class _$DtoDatabaseInfoSerializer implements PrimitiveSerializer<DtoDatabaseInfo
       yield serializers.serialize(
         object.id,
         specifiedType: const FullType(int),
+      );
+    }
+    if (object.initialDB != null) {
+      yield r'initialDB';
+      yield serializers.serialize(
+        object.initialDB,
+        specifiedType: const FullType(String),
       );
     }
     if (object.xname != null) {
@@ -294,6 +305,13 @@ class _$DtoDatabaseInfoSerializer implements PrimitiveSerializer<DtoDatabaseInfo
             specifiedType: const FullType(int),
           ) as int;
           result.id = valueDes;
+          break;
+        case r'initialDB':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.initialDB = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
