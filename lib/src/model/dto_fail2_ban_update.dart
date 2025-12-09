@@ -18,7 +18,7 @@ part 'dto_fail2_ban_update.g.dart';
 abstract class DtoFail2BanUpdate implements Built<DtoFail2BanUpdate, DtoFail2BanUpdateBuilder> {
   @BuiltValueField(wireName: r'key')
   DtoFail2BanUpdateKeyEnum get key;
-  // enum keyEnum {  port,  bantime,  findtime,  maxretry,  banaction,  logpath,  port,  };
+  // enum keyEnum {  port,  bantime,  findtime,  maxretry,  banaction,  logpath,  };
 
   @BuiltValueField(wireName: r'value')
   String? get value;
@@ -138,8 +138,6 @@ class DtoFail2BanUpdateKeyEnum extends EnumClass {
   static const DtoFail2BanUpdateKeyEnum banaction = _$dtoFail2BanUpdateKeyEnum_banaction;
   @BuiltValueEnumConst(wireName: r'logpath')
   static const DtoFail2BanUpdateKeyEnum logpath = _$dtoFail2BanUpdateKeyEnum_logpath;
-  @BuiltValueEnumConst(wireName: r'port')
-  static const DtoFail2BanUpdateKeyEnum port2 = _$dtoFail2BanUpdateKeyEnum_port2;
 
   static Serializer<DtoFail2BanUpdateKeyEnum> get serializer => _$dtoFail2BanUpdateKeyEnumSerializer;
 

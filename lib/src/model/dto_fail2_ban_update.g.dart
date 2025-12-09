@@ -18,8 +18,6 @@ const DtoFail2BanUpdateKeyEnum _$dtoFail2BanUpdateKeyEnum_banaction =
     const DtoFail2BanUpdateKeyEnum._('banaction');
 const DtoFail2BanUpdateKeyEnum _$dtoFail2BanUpdateKeyEnum_logpath =
     const DtoFail2BanUpdateKeyEnum._('logpath');
-const DtoFail2BanUpdateKeyEnum _$dtoFail2BanUpdateKeyEnum_port2 =
-    const DtoFail2BanUpdateKeyEnum._('port2');
 
 DtoFail2BanUpdateKeyEnum _$dtoFail2BanUpdateKeyEnumValueOf(String name) {
   switch (name) {
@@ -35,8 +33,6 @@ DtoFail2BanUpdateKeyEnum _$dtoFail2BanUpdateKeyEnumValueOf(String name) {
       return _$dtoFail2BanUpdateKeyEnum_banaction;
     case 'logpath':
       return _$dtoFail2BanUpdateKeyEnum_logpath;
-    case 'port2':
-      return _$dtoFail2BanUpdateKeyEnum_port2;
     default:
       throw ArgumentError(name);
   }
@@ -50,7 +46,6 @@ final BuiltSet<DtoFail2BanUpdateKeyEnum> _$dtoFail2BanUpdateKeyEnumValues =
   _$dtoFail2BanUpdateKeyEnum_maxretry,
   _$dtoFail2BanUpdateKeyEnum_banaction,
   _$dtoFail2BanUpdateKeyEnum_logpath,
-  _$dtoFail2BanUpdateKeyEnum_port2,
 ]);
 
 Serializer<DtoFail2BanUpdateKeyEnum> _$dtoFail2BanUpdateKeyEnumSerializer =
@@ -65,7 +60,6 @@ class _$DtoFail2BanUpdateKeyEnumSerializer
     'maxretry': 'maxretry',
     'banaction': 'banaction',
     'logpath': 'logpath',
-    'port2': 'port',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
     'port': 'port',
@@ -74,7 +68,6 @@ class _$DtoFail2BanUpdateKeyEnumSerializer
     'maxretry': 'maxretry',
     'banaction': 'banaction',
     'logpath': 'logpath',
-    'port': 'port2',
   };
 
   @override
